@@ -189,16 +189,14 @@
           <i class="fas fa-file-pdf"></i> Resume
         </a>
 
-        <button class="neu-icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Mobile Menu" aria-expanded="false">
+        <button class="neu-icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open mobile menu" aria-haspopup="dialog" aria-controls="mobile-nav-drawer" aria-expanded="false">
           <i class="fas fa-bars"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer Backdrop & Menu -->
-  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
-  <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+  <dialog id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
     <div class="mobile-drawer-header">
       <div class="nav-brand">
         <div class="nav-logo-icon">AKS</div>
@@ -207,7 +205,7 @@
           <span class="nav-brand-tag">AI & MLOps</span>
         </div>
       </div>
-      <button id="mobile-drawer-close" class="neu-icon-btn" aria-label="Close Menu">
+      <button id="mobile-drawer-close" autofocus class="neu-icon-btn" aria-label="Close Menu">
         <i class="fas fa-times"></i>
       </button>
     </div>
@@ -232,7 +230,7 @@
         <i class="fab fa-github"></i> GitHub Profile
       </a>
     </div>
-  </div>
+  </dialog>
 
   <!-- ==========================================
        HERO SECTION
@@ -343,11 +341,16 @@
             <div><h3>What changed</h3><p>The fleet assistant retrieves documentation using keyword and vector search, merges the rankings with reciprocal rank fusion, and runs Llama 3.2 on self-hosted infrastructure.</p></div>
           </div>
           <p class="fleet-measurement"><strong>Reported throughput:</strong> Ingestion exceeded 1M messages per second after the migration. The available figures do not specify the payload size, test duration, or whether the rate was sustained.</p>
+          <div class="fleet-migration" aria-label="Storage migration before and after">
+            <div><h3>Before</h3><p>Sensor readings <span aria-hidden="true">→</span> PostgreSQL time-series writes</p><p>Write bursts caused lock contention.</p></div>
+            <div><h3>After</h3><p>Sensor readings <span aria-hidden="true">→</span> TBMQ and Kafka <span aria-hidden="true">→</span> Cassandra time-series writes</p><p>PostgreSQL and Elasticsearch still synchronize deletions for records they share.</p></div>
+          </div>
           <h3>Explore the data flow</h3>
+          <p class="fleet-flow-summary">Edge ingestion → event streaming → storage → hybrid retrieval → local inference → response delivery.</p>
           <!-- Flow Diagram -->
           <div class="arch-flow-diagram" role="group" aria-label="Fleet architecture stages">
 
-            <button type="button" class="arch-node" data-node="telemetry">
+            <button type="button" class="arch-node active" data-node="telemetry" aria-pressed="true">
               <div class="arch-node-badge">STEP 01</div>
               <div class="arch-node-icon"><i class="fas fa-satellite-dish"></i></div>
               <div class="arch-node-name">Edge Ingestion</div>
@@ -368,7 +371,7 @@
               <div class="arch-node-tech">Cassandra • Postgres</div>
             </button>
 
-            <button type="button" class="arch-node active" data-node="rag">
+            <button type="button" class="arch-node" data-node="rag">
               <div class="arch-node-badge">STEP 04</div>
               <div class="arch-node-icon"><i class="fas fa-brain"></i></div>
               <div class="arch-node-name">Hybrid RAG</div>
@@ -392,31 +395,16 @@
           </div>
 
           <!-- Active Node Inspector Drawer -->
-          <div class="arch-details-drawer">
+          <div class="arch-details-drawer" aria-live="polite">
             <div class="arch-details-header">
               <div class="arch-details-title" id="arch-active-title">
-                <i class="fas fa-brain"></i> Hybrid RAG (Reciprocal Rank Fusion)
+                <i class="fas fa-satellite-dish"></i> Edge IoT &amp; Telemetry Ingestion
               </div>
-              <span class="neu-badge" id="arch-active-cat">AI Retrieval & Context</span>
+              <span class="neu-badge" id="arch-active-cat">Ingestion Layer</span>
             </div>
-
-            <p class="arch-details-content" id="arch-active-desc">
-              Engineered a state-of-the-art Hybrid Retrieval-Augmented Generation system. Fuses Qdrant Dense Vector Embeddings with Sparse BM25 keyword search using Reciprocal Rank Fusion (RRF), eliminating hallucinations and maximizing technical precision.
-            </p>
-
-            <div class="arch-details-metrics" id="arch-active-metrics">
-              <div class="arch-metric-pill"><strong>Vector Store:</strong> Qdrant Vector DB</div>
-              <div class="arch-metric-pill"><strong>Sparse Retrieval:</strong> BM25 Token Match</div>
-              <div class="arch-metric-pill"><strong>Algorithm:</strong> Reciprocal Rank Fusion (RRF)</div>
-            </div>
-
-            <div class="timeline-tags" id="arch-active-tech" style="border:none; padding:0; margin-top:0.5rem;">
-              <span class="tech-tag">Qdrant</span>
-              <span class="tech-tag">Dense Embeddings</span>
-              <span class="tech-tag">BM25</span>
-              <span class="tech-tag">RRF</span>
-              <span class="tech-tag">LangChain</span>
-            </div>
+            <p class="arch-details-content" id="arch-active-desc">Accepts telemetry from distributed devices and mobile edge clients over MQTT, TCP, UDP, and WebSockets.</p>
+            <div class="arch-details-metrics" id="arch-active-metrics"></div>
+            <div class="timeline-tags" id="arch-active-tech" style="border:none; padding:0; margin-top:0.5rem;"></div>
           </div>
 
         </div>
@@ -581,6 +569,17 @@
               </p>
             </div>
 
+            <figure class="project-example">
+              <figcaption>Illustrative example · Local document Q&amp;A</figcaption>
+              <p><strong>Question:</strong> How often should I recalibrate the temperature sensor?</p>
+              <p><strong>Answer:</strong> Recalibrate every 90 days and after replacing the probe.</p>
+              <dl>
+                <dt>Retrieved sources</dt>
+                <dd>Calibration schedule.txt <span>“Recalibrate every 90 days.”</span></dd>
+                <dd>Probe replacement guide.pdf <span>“Recalibrate after installing a new probe.”</span></dd>
+              </dl>
+            </figure>
+
             <!-- How It Works Mechanism Box -->
             <div class="project-mechanism-box">
               <div class="mechanism-title">
@@ -593,7 +592,7 @@
                 </li>
                 <li class="mechanism-step">
                   <span class="step-num">02</span>
-                  <div class="step-content"><strong>Client Vectorization:</strong> Computes high-dimensional vector embeddings locally using WebAssembly/Transformers.js without remote server calls.</div>
+                  <div class="step-content"><strong>Client Vectorization:</strong> Generates embeddings with Ollama’s local nomic-embed-text model and keeps the vectors in browser memory.</div>
                 </li>
                 <li class="mechanism-step">
                   <span class="step-num">03</span>
@@ -637,6 +636,18 @@
               </p>
             </div>
 
+            <figure class="project-example">
+              <figcaption>Illustrative example · Synthetic student record</figcaption>
+              <p><strong>Prediction:</strong> Elevated academic risk.</p>
+              <dl>
+                <dt>Example SHAP explanation</dt>
+                <dd>62% attendance <span>Pushes predicted risk up</span></dd>
+                <dd>4 of 10 assignments completed <span>Pushes predicted risk up</span></dd>
+                <dd>8.4 previous CGPA <span>Pushes predicted risk down</span></dd>
+              </dl>
+              <p><strong>Example follow-up:</strong> Review attendance barriers and help the student plan the next two submissions.</p>
+            </figure>
+
             <!-- How It Works Mechanism Box -->
             <div class="project-mechanism-box">
               <div class="mechanism-title">
@@ -649,7 +660,7 @@
                 </li>
                 <li class="mechanism-step">
                   <span class="step-num">02</span>
-                  <div class="step-content"><strong>SHAP Explainability:</strong> Computes Shapley Additive exPlanations to explain exact feature weights behind each risk classification.</div>
+                  <div class="step-content"><strong>SHAP Explainability:</strong> Uses SHAP to show which features pushed an individual prediction toward higher or lower risk.</div>
                 </li>
                 <li class="mechanism-step">
                   <span class="step-num">03</span>

@@ -2,23 +2,12 @@
    ADDITIONAL COMPONENTS & MOBILE DRAWER STYLES
    ========================================================================== */
 
-/* Mobile Nav Backdrop */
-.mobile-nav-backdrop {
-  position: fixed;
-  inset: 0;
+.mobile-nav-drawer::backdrop {
   background: rgba(3, 7, 18, 0.75);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 1040;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.mobile-nav-backdrop.active {
-  opacity: 1;
-  pointer-events: auto;
-}
+body:has(.mobile-nav-drawer[open]) { overflow: hidden; }
 
 /* Mobile Nav Drawer */
 .mobile-nav-drawer {
@@ -37,20 +26,13 @@
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), var(--neu-shadow-raised);
   border-radius: var(--radius-xl);
   padding: 1.25rem 1.4rem;
-  z-index: 1050;
+  color: var(--text-primary);
+}
+
+.mobile-nav-drawer[open] {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-16px) scale(0.97);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.mobile-nav-drawer.active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0) scale(1);
 }
 
 .mobile-drawer-header {

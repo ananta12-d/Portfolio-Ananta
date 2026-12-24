@@ -44,7 +44,7 @@ const architectureData = {
     title: 'Hybrid RAG (Reciprocal Rank Fusion)',
     category: 'AI Retrieval & Context',
     icon: 'fas fa-brain',
-    desc: 'Engineered a state-of-the-art Hybrid Retrieval-Augmented Generation system. Fuses Qdrant Dense Vector Embeddings with Sparse BM25 keyword search using Reciprocal Rank Fusion (RRF), eliminating hallucinations and maximizing technical precision.',
+    desc: 'Engineered a state-of-the-art Hybrid Retrieval-Augmented Generation system. Fuses Qdrant Dense Vector Embeddings with Sparse BM25 keyword search using Reciprocal Rank Fusion (RRF), to rank relevant fleet documentation before generation.',
     metrics: [
       { label: 'Vector Store', value: 'Qdrant Vector DB' },
       { label: 'Sparse Retrieval', value: 'BM25 Token Match' },
@@ -126,7 +126,7 @@ function initArchitectureVisualizer() {
   });
 
   // Default selection
-  selectNode('rag');
+  selectNode('telemetry');
 }
 
 document.addEventListener('DOMContentLoaded', initArchitectureVisualizer);

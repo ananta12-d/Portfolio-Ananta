@@ -232,3 +232,21 @@
     justify-content: center;
   }
 }
+
+.project-example {
+  padding: 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+.project-example figcaption {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.project-example p, .project-example dl { margin-top: .65rem; }
+.project-example dt { font-weight: 600; }
+.project-example dd { margin-top: .35rem; }
+.project-example dd span {
+  display: block;
+  color: var(--accent-cyan);
+}

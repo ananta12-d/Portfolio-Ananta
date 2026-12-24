@@ -2935,3 +2935,19 @@ body:has(#intro-modal[open]) { overflow: hidden; }
   .mobile-disclosure::after { content: "+"; }
   .mobile-disclosure[aria-expanded="true"]::after { content: "−"; }
 }
+
+.fleet-migration {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+}
+.fleet-migration > div {
+  padding: 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+}
+.fleet-migration p, .fleet-flow-summary {
+  color: var(--text-secondary);
+  margin-top: .35rem;
+}
