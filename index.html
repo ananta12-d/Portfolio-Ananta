@@ -1904,31 +1904,31 @@
           <!-- Message Form Column -->
           <div class="contact-form-card neu-glass-card glass-sheen">
             <h3>Email Ananta</h3>
-            <p>Review and send your draft in your email app, or write to opbitu855@gmail.com.</p>
+            <p>Send a message from this page, or write to <a href="mailto:opbitu855@gmail.com">opbitu855@gmail.com</a>.</p>
 
-            <form id="contact-form">
+            <form id="contact-form" method="post" action="https://formspree.io/f/mqpbgolg">
               <div class="form-group">
                 <label for="form-name" class="form-label">Your Name / Organization</label>
-                <input type="text" id="form-name" class="form-input" placeholder="e.g. Sarah Connor / Anthropic" required>
+                <input type="text" id="form-name" name="name" class="form-input" placeholder="e.g. Sarah Connor / Anthropic" required>
               </div>
 
               <div class="form-group">
                 <label for="form-email" class="form-label">Your Email</label>
-                <input type="email" id="form-email" class="form-input" placeholder="e.g. sarah@example.com" required>
+                <input type="email" id="form-email" name="email" class="form-input" placeholder="e.g. sarah@example.com" required>
               </div>
 
               <div class="form-group">
                 <label for="form-subject" class="form-label">Subject / Purpose</label>
-                <input type="text" id="form-subject" class="form-input" placeholder="e.g. Applied AI Role / Backend Architecture Collaboration" required>
+                <input type="text" id="form-subject" name="subject" class="form-input" placeholder="e.g. Applied AI Role / Backend Architecture Collaboration" required>
               </div>
 
               <div class="form-group">
                 <label for="form-message" class="form-label">Message Details</label>
-                <textarea id="form-message" class="form-textarea" rows="5" placeholder="Hi Ananta, we reviewed your work with Hybrid RAG and telemetry pipelines and would love to connect..." required></textarea>
+                <textarea id="form-message" name="message" class="form-textarea" rows="5" placeholder="Hi Ananta, we reviewed your work with Hybrid RAG and telemetry pipelines and would love to connect..." required></textarea>
               </div>
 
               <button type="submit" class="neu-btn neu-btn-primary" style="width:100%; padding:0.9rem;">
-                <i class="fas fa-paper-plane"></i> Open email draft
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> <span id="contact-submit-label">Send message</span>
               </button>
               <button type="button" class="neu-btn copy-trigger" data-copy="opbitu855@gmail.com">Copy email address</button>
               <p id="contact-status" role="status"></p>

@@ -185,17 +185,41 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('form-name')?.value || 'Guest';
-      const email = document.getElementById('form-email')?.value || '';
-      const message = document.getElementById('form-message')?.value || '';
+    const status = document.getElementById('contact-status');
+    const submitButton = contactForm.querySelector('[type="submit"]');
+    const submitLabel = document.getElementById('contact-submit-label');
 
-      const subject = document.getElementById('form-subject').value;
-      const body = `${message}\r\n\r\nFrom: ${name} (${email})`;
-      document.getElementById('contact-status').textContent =
-        'If your email app did not open, copy the address and send your message from your inbox.';
-      window.location.href = `mailto:opbitu855@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submitButton.disabled) return;
+
+      const fields = new FormData(contactForm);
+      submitButton.disabled = true;
+      submitLabel.textContent = 'Sending…';
+      status.textContent = '';
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: fields,
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(15000)
+        });
+        if (response.ok) {
+          status.textContent = 'Thanks. Your message was submitted.';
+          // Preserve any edits made while the request was in flight.
+          const unchanged = Array.from(new FormData(contactForm)).every(([key, value]) => fields.get(key) === value);
+          if (unchanged) contactForm.reset();
+        } else if (response.status === 429) {
+          status.textContent = 'Please wait a moment and try again. Your draft is still here.';
+        } else {
+          status.textContent = 'The form could not submit your message. Try again or email opbitu855@gmail.com.';
+        }
+      } catch {
+        status.textContent = 'Could not confirm submission. Your draft is still here. You can email opbitu855@gmail.com.';
+      } finally {
+        submitButton.disabled = false;
+        submitLabel.textContent = 'Send message';
+      }
     });
   }
 
