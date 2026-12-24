@@ -43,7 +43,7 @@
   <!-- ==========================================
        STARTING ANIMATION (PRELOADER / BOOT SCREEN)
        ========================================== -->
-  <div id="boot-screen" role="dialog" aria-label="System Initialization">
+  <dialog id="boot-screen" aria-label="System Initialization">
     <div class="boot-grid-bg"></div>
     <button class="boot-skip-btn" id="boot-skip-btn" aria-label="Skip Boot Intro">
       SKIP INTRO <span style="opacity:0.6;">[ESC]</span>
@@ -56,7 +56,7 @@
         <div class="boot-monogram">AKS</div>
       </div>
 
-      <h1 class="boot-title">ANANTA KISHORE SWAIN</h1>
+      <p class="boot-title">ANANTA KISHORE SWAIN</p>
       <p class="boot-subtitle">&lt; APPLIED AI & MLOPS ARCHITECT /&gt;</p>
 
       <div class="boot-terminal-box" id="boot-terminal-log" aria-live="polite">
@@ -70,12 +70,12 @@
         <span class="boot-percentage">0%</span>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ==========================================
        INTRO POPUP (MODAL BRIEFING)
        ========================================== -->
-  <div id="intro-modal" class="intro-modal-wrap" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <dialog id="intro-modal" class="intro-modal-wrap" aria-labelledby="intro-title">
     <div class="intro-backdrop"></div>
     <div class="intro-modal-card neu-glass-card glass-sheen">
       <button class="intro-close-btn" aria-label="Close Briefing Modal">
@@ -132,16 +132,13 @@
       </div>
 
       <div class="intro-action-row">
-        <label class="intro-checkbox-wrap">
-          <input type="checkbox" id="dont-show-intro">
-          <span>Don't show this intro automatically again</span>
-        </label>
+        <button type="button" id="play-intro" class="neu-btn">Play boot sequence</button>
 
         <div class="intro-action-buttons">
           <a href="Ananta_Kishore_Swain_Resume.pdf" download="Ananta_Kishore_Swain_Resume.pdf" class="neu-btn" style="padding:0.6rem 1.1rem; font-size:0.85rem;">
             <i class="fas fa-file-download"></i> Download Resume
           </a>
-          <button id="intro-copy-email-btn" class="neu-btn" style="padding:0.6rem 1.1rem; font-size:0.85rem;">
+          <button data-copy="opbitu855@gmail.com" class="neu-btn copy-trigger" style="padding:0.6rem 1.1rem; font-size:0.85rem;">
             <i class="fas fa-copy"></i> Copy Email
           </button>
           <button id="intro-explore-btn" class="neu-btn neu-btn-primary" style="padding:0.6rem 1.25rem; font-size:0.85rem;">
@@ -150,7 +147,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ==========================================
        NAVIGATION BAR (SPACIOUS, MODERN DOCK)
@@ -252,30 +249,15 @@
             </span>
           </div>
 
-          <h1 class="hero-title">
-            Architecting Zero-Trust <br>
-            <span class="gradient-text">Applied AI & Backend Ecosystems</span>
-          </h1>
-
-          <div class="hero-typewriter-wrap">
-            <span>&gt;</span> <span id="hero-typewriter">Applied AI & MLOps Specialist</span><span class="typewriter-cursor"></span>
-          </div>
-
+          <h1 class="hero-title">I build backend systems for <span class="gradient-text">real-time telemetry and private AI.</span></h1>
           <p class="hero-summary">
-            Hello, I'm <strong>Ananta Kishore Swain</strong>, a Software Engineer bridging high-performance backend infrastructure with Generative AI. Currently pursuing an MCA in Artificial Intelligence at Manipal University Jaipur. I architect containerized environments, distributed streaming pipelines, and hybrid RAG systems that make Agentic AI production-ready for enterprise environments.
+            I'm <strong>Ananta Kishore Swain</strong>. At Insectika Biotech, I built the streaming infrastructure behind a fleet telemetry platform and connected it to a self-hosted AI assistant.
           </p>
-
           <div class="hero-actions">
-            <a href="Ananta_Kishore_Swain_Resume.pdf" download="Ananta_Kishore_Swain_Resume.pdf" class="neu-btn neu-btn-primary glass-sheen hero-btn-primary">
-              <i class="fas fa-download"></i> Download Resume (PDF)
-            </a>
+            <a href="#architecture" class="neu-btn neu-btn-primary hero-btn-primary">Explore the fleet platform</a>
             <div class="hero-btn-group">
-              <a href="#projects" class="neu-btn hero-btn-sub">
-                <i class="fas fa-laptop-code"></i> View Projects
-              </a>
-              <a href="#architecture" class="neu-btn hero-btn-sub">
-                <i class="fas fa-layer-group"></i> Architecture
-              </a>
+              <a href="Ananta_Kishore_Swain_Resume.pdf" download class="neu-btn hero-btn-sub">Download résumé</a>
+              <button type="button" id="nav-intro-btn" class="neu-btn hero-btn-sub" aria-haspopup="dialog">Intro briefing</button>
             </div>
           </div>
 
@@ -337,6 +319,109 @@
 
       </div>
     </section>
+
+    <!-- ==========================================
+         INTERACTIVE SYSTEM ARCHITECTURE VISUALIZER
+         ========================================== -->
+    <section id="architecture" class="section">
+      <div class="container">
+
+        <div class="section-header">
+          <div class="section-tag">
+            <span class="neu-badge"><i class="fas fa-network-wired"></i> FEATURED CASE STUDY · INSECTIKA BIOTECH</span>
+          </div>
+          <h2>Fleet telemetry &amp; private AI</h2>
+          <p>
+            Bursts of readings from fleet devices caused lock contention in PostgreSQL. I built the Kafka and TBMQ streaming backbone and moved time-series writes to Cassandra.
+          </p>
+        </div>
+
+        <div class="neu-glass-card arch-visualizer-card">
+
+          <div class="fleet-story">
+            <div><h3>The storage decision</h3><p>Cassandra took over telemetry writes. Keeping a separate search index meant deletions had to reach more than one system. I built a workflow to keep PostgreSQL and Elasticsearch in sync.</p></div>
+            <div><h3>What changed</h3><p>Reported ingestion rose above one million messages per second after the migration. The assistant combines keyword and vector search to retrieve fleet documentation and runs Llama 3.2 locally.</p></div>
+          </div>
+          <h3>Explore the data flow</h3>
+          <!-- Flow Diagram -->
+          <div class="arch-flow-diagram" role="group" aria-label="Fleet architecture stages">
+
+            <button type="button" class="arch-node" data-node="telemetry">
+              <div class="arch-node-badge">STEP 01</div>
+              <div class="arch-node-icon"><i class="fas fa-satellite-dish"></i></div>
+              <div class="arch-node-name">Edge Ingestion</div>
+              <div class="arch-node-tech">MQTT • BLE • TCP</div>
+            </button>
+
+            <button type="button" class="arch-node" data-node="streaming">
+              <div class="arch-node-badge">STEP 02</div>
+              <div class="arch-node-icon"><i class="fas fa-stream"></i></div>
+              <div class="arch-node-name">Event Streaming</div>
+              <div class="arch-node-tech">Kafka • TBMQ • Redis</div>
+            </button>
+
+            <button type="button" class="arch-node" data-node="storage">
+              <div class="arch-node-badge">STEP 03</div>
+              <div class="arch-node-icon"><i class="fas fa-database"></i></div>
+              <div class="arch-node-name">Micro-Storage</div>
+              <div class="arch-node-tech">Cassandra • Postgres</div>
+            </button>
+
+            <button type="button" class="arch-node active" data-node="rag">
+              <div class="arch-node-badge">STEP 04</div>
+              <div class="arch-node-icon"><i class="fas fa-brain"></i></div>
+              <div class="arch-node-name">Hybrid RAG</div>
+              <div class="arch-node-tech">Qdrant • BM25 • RRF</div>
+            </button>
+
+            <button type="button" class="arch-node" data-node="llm">
+              <div class="arch-node-badge">STEP 05</div>
+              <div class="arch-node-icon"><i class="fas fa-robot"></i></div>
+              <div class="arch-node-name">Llama 3.2 Agent</div>
+              <div class="arch-node-tech">Self-Hosted • Airgapped</div>
+            </button>
+
+            <button type="button" class="arch-node" data-node="delivery">
+              <div class="arch-node-badge">STEP 06</div>
+              <div class="arch-node-icon"><i class="fas fa-shield-alt"></i></div>
+              <div class="arch-node-name">Zero-Trust & SSE</div>
+              <div class="arch-node-tech">&lt;50ms • WireGuard</div>
+            </button>
+
+          </div>
+
+          <!-- Active Node Inspector Drawer -->
+          <div class="arch-details-drawer">
+            <div class="arch-details-header">
+              <div class="arch-details-title" id="arch-active-title">
+                <i class="fas fa-brain"></i> Hybrid RAG (Reciprocal Rank Fusion)
+              </div>
+              <span class="neu-badge" id="arch-active-cat">AI Retrieval & Context</span>
+            </div>
+
+            <p class="arch-details-content" id="arch-active-desc">
+              Engineered a state-of-the-art Hybrid Retrieval-Augmented Generation system. Fuses Qdrant Dense Vector Embeddings with Sparse BM25 keyword search using Reciprocal Rank Fusion (RRF), eliminating hallucinations and maximizing technical precision.
+            </p>
+
+            <div class="arch-details-metrics" id="arch-active-metrics">
+              <div class="arch-metric-pill"><strong>Vector Store:</strong> Qdrant Vector DB</div>
+              <div class="arch-metric-pill"><strong>Sparse Retrieval:</strong> BM25 Token Match</div>
+              <div class="arch-metric-pill"><strong>Algorithm:</strong> Reciprocal Rank Fusion (RRF)</div>
+            </div>
+
+            <div class="timeline-tags" id="arch-active-tech" style="border:none; padding:0; margin-top:0.5rem;">
+              <span class="tech-tag">Qdrant</span>
+              <span class="tech-tag">Dense Embeddings</span>
+              <span class="tech-tag">BM25</span>
+              <span class="tech-tag">RRF</span>
+              <span class="tech-tag">LangChain</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+</section>
 
     <!-- ==========================================
          PRODUCTION METRICS BAR
@@ -409,7 +494,8 @@
 
         <!-- Filter Tabs for Projects -->
         <div class="skills-filter-tabs" style="margin-bottom:2.5rem;">
-          <button class="project-filter-btn filter-tab-btn active" data-filter="all">All Systems (9)</button>
+          <button class="project-filter-btn filter-tab-btn active" data-filter="featured" aria-pressed="true">Featured projects</button>
+          <button class="project-filter-btn filter-tab-btn" data-filter="all">All 9 projects</button>
           <button class="project-filter-btn filter-tab-btn" data-filter="hackindia">🏆 HackIndia Submissions (3)</button>
           <button class="project-filter-btn filter-tab-btn" data-filter="ai">🧠 AI & RAG</button>
           <button class="project-filter-btn filter-tab-btn" data-filter="production">⚡ Production Systems</button>
@@ -417,120 +503,8 @@
 
         <div class="projects-grid">
           
-          <!-- Project 1: Local RAG Assistant -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="ai">
-            <div>
-              <div class="project-card-header">
-                <span class="project-badge">PRIVACY-FIRST • CLIENT-SIDE RAG</span>
-                <a href="https://github.com/ananta12-d/Local-RAG-Assistant" target="_blank" rel="noopener noreferrer" class="project-github-link" title="View Source on GitHub">
-                  <i class="fab fa-github"></i>
-                </a>
-              </div>
-              <h3 class="project-title">Local RAG Assistant</h3>
-              <p class="project-pitch">
-                A fully browser-based, zero-cloud Retrieval-Augmented Generation (RAG) system with 100% local airgap privacy. Upload documents, generate client-side vector embeddings, and query local LLMs without external API fees or data leakage.
-              </p>
-            </div>
-
-            <!-- How It Works Mechanism Box -->
-            <div class="project-mechanism-box">
-              <div class="mechanism-title">
-                <i class="fas fa-cogs"></i> How It Works Under the Hood
-              </div>
-              <ul class="mechanism-steps">
-                <li class="mechanism-step">
-                  <span class="step-num">01</span>
-                  <div class="step-content"><strong>In-Browser Parsing:</strong> Ingests PDFs & text files, splitting them into overlapping semantic chunk windows entirely within the browser sandbox.</div>
-                </li>
-                <li class="mechanism-step">
-                  <span class="step-num">02</span>
-                  <div class="step-content"><strong>Client Vectorization:</strong> Computes high-dimensional vector embeddings locally using WebAssembly/Transformers.js without remote server calls.</div>
-                </li>
-                <li class="mechanism-step">
-                  <span class="step-num">03</span>
-                  <div class="step-content"><strong>Cosine Similarity Retrieval:</strong> Performs instant mathematical vector dot-product queries to retrieve the top-K most relevant chunks for user prompts.</div>
-                </li>
-                <li class="mechanism-step">
-                  <span class="step-num">04</span>
-                  <div class="step-content"><strong>Ollama Local Inference:</strong> Streams augmented context directly into a local Ollama runtime (Llama 3 / Mistral) over localhost HTTP.</div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="project-footer">
-              <div class="project-tags">
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">Ollama</span>
-                <span class="tech-tag">Vector Embeddings</span>
-                <span class="tech-tag">Client RAG</span>
-                <span class="tech-tag">Zero Cloud Egress</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://github.com/ananta12-d/Local-RAG-Assistant" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-primary" style="padding:0.55rem 1.1rem; font-size:0.84rem;">
-                  <i class="fab fa-github"></i> View Repository
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: AI Academic Success Tracker -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="ai">
-            <div>
-              <div class="project-card-header">
-                <span class="project-badge">MACHINE LEARNING + GEN AI</span>
-                <a href="https://github.com/ananta12-d/AI-Academic-Success-Tracker" target="_blank" rel="noopener noreferrer" class="project-github-link" title="View Source on GitHub">
-                  <i class="fab fa-github"></i>
-                </a>
-              </div>
-              <h3 class="project-title">AI-Powered Academic Success Tracker</h3>
-              <p class="project-pitch">
-                An enterprise-grade educational analytics platform that predicts student academic risk using XGBoost, provides transparent SHAP explainability, and generates automated personalized intervention plans via Google Gemini.
-              </p>
-            </div>
-
-            <!-- How It Works Mechanism Box -->
-            <div class="project-mechanism-box">
-              <div class="mechanism-title">
-                <i class="fas fa-cogs"></i> How It Works Under the Hood
-              </div>
-              <ul class="mechanism-steps">
-                <li class="mechanism-step">
-                  <span class="step-num">01</span>
-                  <div class="step-content"><strong>XGBoost Risk Classifier:</strong> Multi-variate classifier trained on historical academic telemetry to predict underperformance probabilities.</div>
-                </li>
-                <li class="mechanism-step">
-                  <span class="step-num">02</span>
-                  <div class="step-content"><strong>SHAP Explainability:</strong> Computes Shapley Additive exPlanations to explain exact feature weights behind each risk classification.</div>
-                </li>
-                <li class="mechanism-step">
-                  <span class="step-num">03</span>
-                  <div class="step-content"><strong>Gemini Action Generator:</strong> Ingests SHAP feature attributions into Google Gemini API to automatically draft personalized recovery roadmaps.</div>
-                </li>
-                <li class="mechanism-step">
-                  <span class="step-num">04</span>
-                  <div class="step-content"><strong>Role-Based Auth & UI:</strong> Secured via JSON Web Tokens (JWT) with interactive visualizer dashboards for counselors and students.</div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="project-footer">
-              <div class="project-tags">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">XGBoost</span>
-                <span class="tech-tag">SHAP (XAI)</span>
-                <span class="tech-tag">Google Gemini</span>
-                <span class="tech-tag">JWT Security</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://github.com/ananta12-d/AI-Academic-Success-Tracker" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-primary" style="padding:0.55rem 1.1rem; font-size:0.84rem;">
-                  <i class="fab fa-github"></i> View Repository
-                </a>
-              </div>
-            </div>
-          </div>
-
           <!-- Project 3: Production IoT & Telemetry Platform -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="production">
+          <div class="project-card neu-glass-card glass-sheen" data-category="production" data-featured>
             <div>
               <div class="project-card-header">
                 <span class="project-badge">HIGH-SCALE INFRASTRUCTURE • 1M+ MSG/S</span>
@@ -589,14 +563,123 @@
             </div>
           </div>
 
+          <!-- Project 1: Local RAG Assistant -->
+          <div class="project-card neu-glass-card glass-sheen" data-category="ai" data-featured>
+            <div>
+              <div class="project-card-header">
+                <span class="project-badge">PRIVACY-FIRST • CLIENT-SIDE RAG</span>
+                <a href="https://github.com/ananta12-d/Local-RAG-Assistant" target="_blank" rel="noopener noreferrer" class="project-github-link" title="View Source on GitHub">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+              <h3 class="project-title">Local RAG Assistant</h3>
+              <p class="project-pitch">
+                A fully browser-based, zero-cloud Retrieval-Augmented Generation (RAG) system with 100% local airgap privacy. Upload documents, generate client-side vector embeddings, and query local LLMs without external API fees or data leakage.
+              </p>
+            </div>
+
+            <!-- How It Works Mechanism Box -->
+            <div class="project-mechanism-box">
+              <div class="mechanism-title">
+                <i class="fas fa-cogs"></i> How It Works Under the Hood
+              </div>
+              <ul class="mechanism-steps">
+                <li class="mechanism-step">
+                  <span class="step-num">01</span>
+                  <div class="step-content"><strong>In-Browser Parsing:</strong> Ingests PDFs & text files, splitting them into overlapping semantic chunk windows entirely within the browser sandbox.</div>
+                </li>
+                <li class="mechanism-step">
+                  <span class="step-num">02</span>
+                  <div class="step-content"><strong>Client Vectorization:</strong> Computes high-dimensional vector embeddings locally using WebAssembly/Transformers.js without remote server calls.</div>
+                </li>
+                <li class="mechanism-step">
+                  <span class="step-num">03</span>
+                  <div class="step-content"><strong>Cosine Similarity Retrieval:</strong> Performs instant mathematical vector dot-product queries to retrieve the top-K most relevant chunks for user prompts.</div>
+                </li>
+                <li class="mechanism-step">
+                  <span class="step-num">04</span>
+                  <div class="step-content"><strong>Ollama Local Inference:</strong> Streams augmented context directly into a local Ollama runtime (Llama 3 / Mistral) over localhost HTTP.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Ollama</span>
+                <span class="tech-tag">Vector Embeddings</span>
+                <span class="tech-tag">Client RAG</span>
+                <span class="tech-tag">Zero Cloud Egress</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/ananta12-d/Local-RAG-Assistant" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-primary" style="padding:0.55rem 1.1rem; font-size:0.84rem;">
+                  <i class="fab fa-github"></i> View Repository
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: AI Academic Success Tracker -->
+          <div class="project-card neu-glass-card glass-sheen" data-category="ai" data-featured>
+            <div>
+              <div class="project-card-header">
+                <span class="project-badge">MACHINE LEARNING + GEN AI</span>
+                <a href="https://github.com/ananta12-d/AI-Academic-Success-Tracker" target="_blank" rel="noopener noreferrer" class="project-github-link" title="View Source on GitHub">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+              <h3 class="project-title">AI-Powered Academic Success Tracker</h3>
+              <p class="project-pitch">
+                An enterprise-grade educational analytics platform that predicts student academic risk using XGBoost, provides transparent SHAP explainability, and generates automated personalized intervention plans via Google Gemini.
+              </p>
+            </div>
+
+            <!-- How It Works Mechanism Box -->
+            <div class="project-mechanism-box">
+              <div class="mechanism-title">
+                <i class="fas fa-cogs"></i> How It Works Under the Hood
+              </div>
+              <ul class="mechanism-steps">
+                <li class="mechanism-step">
+                  <span class="step-num">01</span>
+                  <div class="step-content"><strong>XGBoost Risk Classifier:</strong> Multi-variate classifier trained on historical academic telemetry to predict underperformance probabilities.</div>
+                </li>
+                <li class="mechanism-step">
+                  <span class="step-num">02</span>
+                  <div class="step-content"><strong>SHAP Explainability:</strong> Computes Shapley Additive exPlanations to explain exact feature weights behind each risk classification.</div>
+                </li>
+                <li class="mechanism-step">
+                  <span class="step-num">03</span>
+                  <div class="step-content"><strong>Gemini Action Generator:</strong> Ingests SHAP feature attributions into Google Gemini API to automatically draft personalized recovery roadmaps.</div>
+                </li>
+                <li class="mechanism-step">
+                  <span class="step-num">04</span>
+                  <div class="step-content"><strong>Role-Based Auth & UI:</strong> Secured via JSON Web Tokens (JWT) with interactive visualizer dashboards for counselors and students.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">XGBoost</span>
+                <span class="tech-tag">SHAP (XAI)</span>
+                <span class="tech-tag">Google Gemini</span>
+                <span class="tech-tag">JWT Security</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/ananta12-d/AI-Academic-Success-Tracker" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-primary" style="padding:0.55rem 1.1rem; font-size:0.84rem;">
+                  <i class="fab fa-github"></i> View Repository
+                </a>
+              </div>
+            </div>
+          </div>
+
           <!-- Project 4: WireGuard VPN Platform -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="production">
+          <div class="project-card neu-glass-card glass-sheen" data-category="production" hidden>
             <div>
               <div class="project-card-header">
                 <span class="project-badge">ZERO-TRUST NETWORKING</span>
-                <a href="#architecture" class="project-github-link" title="Explore Architecture Diagram">
-                  <i class="fas fa-lock"></i>
-                </a>
               </div>
               <h3 class="project-title">WireGuard VPN Management Platform</h3>
               <p class="project-pitch">
@@ -638,15 +721,15 @@
                 <span class="tech-tag">Zero-Trust</span>
               </div>
               <div class="project-actions">
-                <a href="#architecture" class="neu-btn neu-btn-primary" style="padding:0.55rem 1.1rem; font-size:0.84rem;">
-                  <i class="fas fa-shield-alt"></i> Architecture Specs
+                <a href="#wireguard-experience" class="neu-btn neu-btn-primary" style="padding:0.55rem 1.1rem; font-size:0.84rem;">
+                  <i class="fas fa-shield-alt"></i> Read about the rollout
                 </a>
               </div>
             </div>
           </div>
 
           <!-- Project 5: LifeOS Productivity Engine -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="production">
+          <div class="project-card neu-glass-card glass-sheen" data-category="production" hidden>
             <div>
               <div class="project-card-header">
                 <span class="project-badge">BACKEND ARCHITECTURE</span>
@@ -698,7 +781,7 @@
           </div>
 
           <!-- Project 6: Simplified Trading Bot -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="production">
+          <div class="project-card neu-glass-card glass-sheen" data-category="production" hidden>
             <div>
               <div class="project-card-header">
                 <span class="project-badge">FINANCIAL AUTOMATION</span>
@@ -750,7 +833,7 @@
           </div>
 
           <!-- HackIndia Project 1: AI for Lawyers -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="hackindia ai">
+          <div class="project-card neu-glass-card glass-sheen" data-category="hackindia ai" hidden>
             <div>
               <div class="project-card-header">
                 <span class="project-badge" style="color:#f59e0b; border-color:rgba(245,158,11,0.4); background:rgba(245,158,11,0.12);"><i class="fas fa-trophy"></i> HACKINDIA SUBMITTED • SOLO</span>
@@ -803,7 +886,7 @@
           </div>
 
           <!-- HackIndia Project 2: Buddy Visualizer -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="hackindia ai">
+          <div class="project-card neu-glass-card glass-sheen" data-category="hackindia ai" hidden>
             <div>
               <div class="project-card-header">
                 <span class="project-badge" style="color:#f59e0b; border-color:rgba(245,158,11,0.4); background:rgba(245,158,11,0.12);"><i class="fas fa-trophy"></i> HACKINDIA SUBMITTED • SOLO</span>
@@ -856,7 +939,7 @@
           </div>
 
           <!-- HackIndia Project 3: The Visualizors -->
-          <div class="project-card neu-glass-card glass-sheen" data-category="hackindia ai">
+          <div class="project-card neu-glass-card glass-sheen" data-category="hackindia ai" hidden>
             <div>
               <div class="project-card-header">
                 <span class="project-badge" style="color:#f59e0b; border-color:rgba(245,158,11,0.4); background:rgba(245,158,11,0.12);"><i class="fas fa-trophy"></i> HACKINDIA SUBMITTED • TEAM OF 2</span>
@@ -905,104 +988,6 @@
                   <i class="fas fa-external-link-alt"></i> HackIndia
                 </a>
               </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==========================================
-         INTERACTIVE SYSTEM ARCHITECTURE VISUALIZER
-         ========================================== -->
-    <section id="architecture" class="section">
-      <div class="container">
-        
-        <div class="section-header">
-          <div class="section-tag">
-            <span class="neu-badge"><i class="fas fa-network-wired"></i> SYSTEM BLUEPRINT</span>
-          </div>
-          <h2>Interactive Enterprise AI & Telemetry Architecture</h2>
-          <p>
-            An interactive walk-through of the end-to-end telemetry and Hybrid RAG ecosystem designed at Insectika Biotech. Click on any pipeline component below to inspect implementation details, protocols, and production benchmarks.
-          </p>
-        </div>
-
-        <div class="neu-glass-card arch-visualizer-card">
-          
-          <!-- Flow Diagram -->
-          <div class="arch-flow-diagram" role="tablist">
-            
-            <div class="arch-node" data-node="telemetry" role="tab" tabindex="0">
-              <div class="arch-node-badge">STEP 01</div>
-              <div class="arch-node-icon"><i class="fas fa-satellite-dish"></i></div>
-              <div class="arch-node-name">Edge Ingestion</div>
-              <div class="arch-node-tech">MQTT • BLE • TCP</div>
-            </div>
-
-            <div class="arch-node" data-node="streaming" role="tab" tabindex="0">
-              <div class="arch-node-badge">STEP 02</div>
-              <div class="arch-node-icon"><i class="fas fa-stream"></i></div>
-              <div class="arch-node-name">Event Streaming</div>
-              <div class="arch-node-tech">Kafka • TBMQ • Redis</div>
-            </div>
-
-            <div class="arch-node" data-node="storage" role="tab" tabindex="0">
-              <div class="arch-node-badge">STEP 03</div>
-              <div class="arch-node-icon"><i class="fas fa-database"></i></div>
-              <div class="arch-node-name">Micro-Storage</div>
-              <div class="arch-node-tech">Cassandra • Postgres</div>
-            </div>
-
-            <div class="arch-node active" data-node="rag" role="tab" tabindex="0">
-              <div class="arch-node-badge">STEP 04</div>
-              <div class="arch-node-icon"><i class="fas fa-brain"></i></div>
-              <div class="arch-node-name">Hybrid RAG</div>
-              <div class="arch-node-tech">Qdrant • BM25 • RRF</div>
-            </div>
-
-            <div class="arch-node" data-node="llm" role="tab" tabindex="0">
-              <div class="arch-node-badge">STEP 05</div>
-              <div class="arch-node-icon"><i class="fas fa-robot"></i></div>
-              <div class="arch-node-name">Llama 3.2 Agent</div>
-              <div class="arch-node-tech">Self-Hosted • Airgapped</div>
-            </div>
-
-            <div class="arch-node" data-node="delivery" role="tab" tabindex="0">
-              <div class="arch-node-badge">STEP 06</div>
-              <div class="arch-node-icon"><i class="fas fa-shield-alt"></i></div>
-              <div class="arch-node-name">Zero-Trust & SSE</div>
-              <div class="arch-node-tech">&lt;50ms • WireGuard</div>
-            </div>
-
-          </div>
-
-          <!-- Active Node Inspector Drawer -->
-          <div class="arch-details-drawer">
-            <div class="arch-details-header">
-              <div class="arch-details-title" id="arch-active-title">
-                <i class="fas fa-brain"></i> Hybrid RAG (Reciprocal Rank Fusion)
-              </div>
-              <span class="neu-badge" id="arch-active-cat">AI Retrieval & Context</span>
-            </div>
-
-            <p class="arch-details-content" id="arch-active-desc">
-              Engineered a state-of-the-art Hybrid Retrieval-Augmented Generation system. Fuses Qdrant Dense Vector Embeddings with Sparse BM25 keyword search using Reciprocal Rank Fusion (RRF), eliminating hallucinations and maximizing technical precision.
-            </p>
-
-            <div class="arch-details-metrics" id="arch-active-metrics">
-              <div class="arch-metric-pill"><strong>Vector Store:</strong> Qdrant Vector DB</div>
-              <div class="arch-metric-pill"><strong>Sparse Retrieval:</strong> BM25 Token Match</div>
-              <div class="arch-metric-pill"><strong>Algorithm:</strong> Reciprocal Rank Fusion (RRF)</div>
-            </div>
-
-            <div class="timeline-tags" id="arch-active-tech" style="border:none; padding:0; margin-top:0.5rem;">
-              <span class="tech-tag">Qdrant</span>
-              <span class="tech-tag">Dense Embeddings</span>
-              <span class="tech-tag">BM25</span>
-              <span class="tech-tag">RRF</span>
-              <span class="tech-tag">LangChain</span>
             </div>
           </div>
 
@@ -1123,7 +1108,7 @@
                 <li class="timeline-point">
                   <strong>Live MQTT & UDP Routing:</strong> Integrated visual workflow builders with live MQTT and TCP/UDP routing engines, enabling dynamic edge-device orchestration and real-time data processing.
                 </li>
-                <li class="timeline-point">
+                <li class="timeline-point" id="wireguard-experience">
                   <strong>WireGuard VPN Management Platform:</strong> Engineered and launched a scalable VPN management platform using FastAPI, PostgreSQL, and WireGuard in six weeks, providing secure browser-based SSH, SFTP, and reverse-proxy access for 500+ concurrent users.
                 </li>
                 <li class="timeline-point">
@@ -1894,8 +1879,8 @@
 
           <!-- Message Form Column -->
           <div class="contact-form-card neu-glass-card glass-sheen">
-            <h3>Send a Direct Message</h3>
-            <p>Leave your details and proposal below to initiate a conversation.</p>
+            <h3>Email Ananta</h3>
+            <p>Review and send your draft in your email app, or write to opbitu855@gmail.com.</p>
 
             <form id="contact-form">
               <div class="form-group">
@@ -1919,8 +1904,10 @@
               </div>
 
               <button type="submit" class="neu-btn neu-btn-primary" style="width:100%; padding:0.9rem;">
-                <i class="fas fa-paper-plane"></i> Send Message Directly
+                <i class="fas fa-paper-plane"></i> Open email draft
               </button>
+              <button type="button" class="neu-btn copy-trigger" data-copy="opbitu855@gmail.com">Copy email address</button>
+              <p id="contact-status" role="status"></p>
             </form>
           </div>
 

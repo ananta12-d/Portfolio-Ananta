@@ -1,6 +1,6 @@
 # Ananta Kishore Swain — AI & Backend Engineering Portfolio
 
-A modern, high-performance portfolio website engineered with a fusion of **Glassmorphism** and **Neumorphism** ("Neumorphic Glass"), featuring an interactive high-tech starting animation (boot sequence), an executive intro briefing popup, interactive architecture blueprints, and a dedicated **Featured Projects** section showcasing real-world systems with step-by-step technical mechanisms.
+A modern, high-performance portfolio website engineered with a fusion of **Glassmorphism** and **Neumorphism** ("Neumorphic Glass"), featuring an optional terminal boot sequence, an executive intro briefing popup, interactive architecture blueprints, and a dedicated **Featured Projects** section showcasing real-world systems with step-by-step technical mechanisms.
 
 ![Portfolio Preview](photo/Ananta_profile_photo_2.png)
 
@@ -15,16 +15,16 @@ A modern, high-performance portfolio website engineered with a fusion of **Glass
      - **Cyber Dark Mode (Default)**: Deep space obsidian (`#080C14`), neon cyan (`#06B6D4`), purple (`#8B5CF6`), and emerald (`#10B981`) ambient glow orbs.
      - **Pearlescent Light Mode**: Frosted milky quartz (`#EAF0F8`) with soft sky/slate drop shadows and crystalline borders.
 
-2. **Starting Animation (Preloader / Boot Sequence)**:
+2. **Optional Boot Sequence**:
    - High-tech terminal boot logs initializing MLOps pipelines, Llama 3.2, Qdrant vector retrieval, and Kafka streaming.
    - Dynamic progress percentage counter (0% → 100%) with animated cyan glow ring monogram `[ AKS ]`.
-   - Skip button (`Skip Intro [ESC]`) for instant access.
+   - Play the sequence from the intro briefing. Skip or press Escape to return to the briefing.
 
 3. **Executive Intro Popup (Modal Briefing)**:
    - Welcomes recruiters and engineering managers with an executive summary.
    - Features Ananta's portrait avatar (`photo/Ananta_profile_photo_2.webp` / `photo/Ananta_profile_photo_2.png`), live availability badge, and 3 key highlights.
    - Action buttons: "Download Resume", "Copy Email", and "Explore Portfolio".
-   - "Don't show again" checkbox with `localStorage` memory + an "Intro Briefing" button in the navbar to reopen anytime.
+   - The hero’s “Intro briefing” button opens the dialog on demand.
 
 4. **Featured Projects & Mechanical Breakdowns** (from [`https://github.com/ananta12-d`](https://github.com/ananta12-d)):
    - **Local RAG Assistant**: Fully browser-based, zero-cloud RAG system with client-side document chunking, client vectorization, and local Ollama LLM streaming (zero cloud egress & zero API cost).
@@ -68,7 +68,7 @@ portfolio-Ananta/
 │   ├── projects.css                     # Featured projects & "How It Works" mechanism styling
 │   └── chatbot.css                      # Intelligent AKS-AI Chatbot widget styling
 ├── js/
-│   ├── main.js                          # Theme switcher, typewriter, 3D photo tilt, skill filters
+│   ├── main.js                          # Theme switcher, contact drafts, 3D photo tilt, project and skill filters
 │   ├── boot-animation.js                # Starting boot animation & progress bar
 │   ├── intro-popup.js                   # Intro briefing modal controller
 │   ├── architecture.js                  # Interactive system architecture inspector

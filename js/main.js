@@ -83,52 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // ==========================================
-  // 4. DYNAMIC HERO TYPEWRITER
-  // ==========================================
-  const typewriterEl = document.getElementById('hero-typewriter');
-  if (typewriterEl) {
-    const roles = [
-      'Applied AI & MLOps Specialist',
-      'RAG & Generative AI Systems Architect',
-      'High-Concurrency Backend Engineer (1M+ msg/s)',
-      'Zero-Trust & WireGuard Infrastructure Expert',
-      'Python, FastAPI & Distributed Systems Lead'
-    ];
-
-    let roleIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-    let typeDelay = 80;
-
-    function tickTypewriter() {
-      const currentRole = roles[roleIdx];
-
-      if (isDeleting) {
-        typewriterEl.textContent = currentRole.substring(0, charIdx - 1);
-        charIdx--;
-        typeDelay = 40;
-      } else {
-        typewriterEl.textContent = currentRole.substring(0, charIdx + 1);
-        charIdx++;
-        typeDelay = 80;
-      }
-
-      if (!isDeleting && charIdx === currentRole.length) {
-        isDeleting = true;
-        typeDelay = 1800; // Pause at end of word
-      } else if (isDeleting && charIdx === 0) {
-        isDeleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        typeDelay = 400; // Pause before typing new word
-      }
-
-      setTimeout(tickTypewriter, typeDelay);
-    }
-
-    tickTypewriter();
-  }
-
-  // ==========================================
   // 5. 3D TILT EFFECT ON PHOTO CARD
   // ==========================================
   const photoCard = document.querySelector('.hero-photo-card');
@@ -194,24 +148,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   projectFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      projectFilterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
       const filter = btn.dataset.filter;
+      projectFilterBtns.forEach(option => {
+        option.classList.toggle('active', option === btn);
+        option.setAttribute('aria-pressed', String(option === btn));
+      });
       projectCards.forEach(card => {
-        if (filter === 'all' || (card.dataset.category && card.dataset.category.includes(filter))) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 20);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(15px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 200);
-        }
+        const matches = filter === 'all' || (filter === 'featured'
+          ? card.hasAttribute('data-featured')
+          : card.dataset.category.split(' ').includes(filter));
+        card.hidden = !matches;
       });
 
       if (window.audioFx) window.audioFx.playClick();
@@ -225,8 +171,10 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.copy;
       if (target) {
-        navigator.clipboard.writeText(target).then(() => {
+        Promise.resolve().then(() => navigator.clipboard.writeText(target)).then(() => {
           window.showToast(`Copied to clipboard: ${target}`);
+        }).catch(() => {
+          window.showToast(`Copy manually: ${target}`);
         });
       }
     });
@@ -243,12 +191,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const email = document.getElementById('form-email')?.value || '';
       const message = document.getElementById('form-message')?.value || '';
 
-      // Direct mailto fallback
-      const mailtoUrl = `mailto:opbitu855@gmail.com?subject=Contact%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message)}%0A%0AFrom:%20${encodeURIComponent(name)}%20(${encodeURIComponent(email)})`;
-      window.location.href = mailtoUrl;
-
-      window.showToast('Thank you! Redirecting to send your message.');
-      contactForm.reset();
+      const subject = document.getElementById('form-subject').value;
+      const body = `${message}\r\n\r\nFrom: ${name} (${email})`;
+      document.getElementById('contact-status').textContent =
+        'If your email app did not open, copy the address and send your message from your inbox.';
+      window.location.href = `mailto:opbitu855@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
 

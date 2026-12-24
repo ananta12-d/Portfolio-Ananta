@@ -92,12 +92,10 @@ function initArchitectureVisualizer() {
     const data = architectureData[key];
     if (!data) return;
 
-    nodes.forEach(n => {
-      if (n.dataset.node === key) {
-        n.classList.add('active');
-      } else {
-        n.classList.remove('active');
-      }
+    nodes.forEach(node => {
+      const selected = node.dataset.node === key;
+      node.classList.toggle('active', selected);
+      node.setAttribute('aria-pressed', String(selected));
     });
 
     titleEl.innerHTML = `<i class="${data.icon}"></i> ${data.title}`;

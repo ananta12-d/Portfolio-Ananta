@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   let currentStep = 0;
-  let hasSkipped = false;
+  let timer;
 
   function addLogLine(text, isFinal = false) {
     if (!logBox) return;
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function advanceBoot() {
-    if (hasSkipped) return;
+    if (!bootScreen.open) return;
 
     if (currentStep < bootLogs.length) {
       const step = bootLogs[currentStep];
@@ -50,54 +50,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
       currentStep++;
       const nextDelay = currentStep === bootLogs.length ? 700 : 420;
-      setTimeout(advanceBoot, nextDelay);
+      timer = setTimeout(advanceBoot, nextDelay);
     } else {
       finishBoot();
     }
   }
 
   function finishBoot() {
-    if (hasSkipped) return;
-    hasSkipped = true;
-
-    if (window.audioFx) window.audioFx.playSuccess();
-
-    setTimeout(() => {
-      bootScreen.classList.add('boot-finished');
-      setTimeout(() => {
-        bootScreen.style.display = 'none';
-        // Auto show intro popup if not silenced
-        if (window.introPopup) {
-          window.introPopup.checkAutoOpen();
-        }
-      }, 700);
-    }, 400);
+    bootScreen.close();
   }
 
-  function skip() {
-    if (hasSkipped) return;
-    hasSkipped = true;
-    if (progressFill) progressFill.style.width = '100%';
-    if (progressText) progressText.textContent = '100%';
-    bootScreen.classList.add('boot-finished');
-    setTimeout(() => {
-      bootScreen.style.display = 'none';
-      if (window.introPopup) {
-        window.introPopup.checkAutoOpen();
-      }
-    }, 400);
-  }
+  skipBtn.addEventListener('click', finishBoot);
+  bootScreen.addEventListener('close', () => clearTimeout(timer));
 
-  if (skipBtn) {
-    skipBtn.addEventListener('click', skip);
-  }
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !hasSkipped) {
-      skip();
-    }
+  document.getElementById('play-intro').addEventListener('click', () => {
+    currentStep = 0;
+    logBox.replaceChildren();
+    bootScreen.showModal();
+    advanceBoot();
   });
-
-  // Start sequence
-  setTimeout(advanceBoot, 400);
 });
