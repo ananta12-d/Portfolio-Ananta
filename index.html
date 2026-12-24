@@ -332,16 +332,17 @@
           </div>
           <h2>Fleet telemetry &amp; private AI</h2>
           <p>
-            Bursts of readings from fleet devices caused lock contention in PostgreSQL. I built the Kafka and TBMQ streaming backbone and moved time-series writes to Cassandra.
+            Bursts of sensor readings caused lock contention in PostgreSQL. At Insectika Biotech, I built the Kafka and TBMQ streaming backbone and moved time-series writes to Cassandra to address that bottleneck.
           </p>
         </div>
 
         <div class="neu-glass-card arch-visualizer-card">
 
           <div class="fleet-story">
-            <div><h3>The storage decision</h3><p>Cassandra took over telemetry writes. Keeping a separate search index meant deletions had to reach more than one system. I built a workflow to keep PostgreSQL and Elasticsearch in sync.</p></div>
-            <div><h3>What changed</h3><p>Reported ingestion rose above one million messages per second after the migration. The assistant combines keyword and vector search to retrieve fleet documentation and runs Llama 3.2 locally.</p></div>
+            <div><h3>The storage decision</h3><p>Cassandra took over telemetry writes. Search and storage now had separate responsibilities. For records shared by PostgreSQL and Elasticsearch, I built a deletion workflow to prevent stale search results.</p></div>
+            <div><h3>What changed</h3><p>The fleet assistant retrieves documentation using keyword and vector search, merges the rankings with reciprocal rank fusion, and runs Llama 3.2 on self-hosted infrastructure.</p></div>
           </div>
+          <p class="fleet-measurement"><strong>Reported throughput:</strong> Ingestion exceeded 1M messages per second after the migration. The available figures do not specify the payload size, test duration, or whether the rate was sustained.</p>
           <h3>Explore the data flow</h3>
           <!-- Flow Diagram -->
           <div class="arch-flow-diagram" role="group" aria-label="Fleet architecture stages">
@@ -385,7 +386,7 @@
               <div class="arch-node-badge">STEP 06</div>
               <div class="arch-node-icon"><i class="fas fa-shield-alt"></i></div>
               <div class="arch-node-name">Zero-Trust & SSE</div>
-              <div class="arch-node-tech">&lt;50ms • WireGuard</div>
+              <div class="arch-node-tech">SSE • Redis • WireGuard</div>
             </button>
 
           </div>
@@ -420,8 +421,10 @@
 
         </div>
 
+        <a href="#contact" class="neu-btn fleet-contact">Email Ananta</a>
+
       </div>
-</section>
+    </section>
 
     <!-- ==========================================
          PRODUCTION METRICS BAR
@@ -1031,20 +1034,20 @@
               </div>
 
               <ul class="timeline-points">
+                <li class="timeline-point"><strong>Telemetry ingestion:</strong> Moved time-series writes from PostgreSQL to Cassandra to address lock contention. Reported ingestion exceeded 1M messages per second after the migration.</li>
+                <li class="timeline-point"><strong>Private fleet assistant:</strong> Built a self-hosted Llama 3.2 assistant with hybrid retrieval over fleet documentation.</li>
+              </ul>
+              <button type="button" class="neu-btn mobile-disclosure" aria-controls="current-role-details" aria-expanded="true" hidden>More about this role</button>
+          <div id="current-role-details" class="mobile-disclosure-panel">
+              <ul class="timeline-points">
                 <li class="timeline-point">
                   <strong>High-Concurrency Telemetry & Fleet Management:</strong> Architected a high-concurrency micro-storage and IoT telemetry platform integrated with deterministic Generative AI, enabling predictive enterprise fleet management.
-                </li>
-                <li class="timeline-point">
-                  <strong>Database Scaling to 1M+ msg/sec:</strong> Scaled telemetry ingestion to 1M+ messages/sec by migrating from PostgreSQL to Apache Cassandra, completely eliminating database lock contention during hyper-scale events.
                 </li>
                 <li class="timeline-point">
                   <strong>Distributed Streaming Backbone:</strong> Built a distributed event-streaming backbone using Apache Kafka, TBMQ, and Redis Pub/Sub, enabling parallel processing across millions of edge devices.
                 </li>
                 <li class="timeline-point">
                   <strong>5× Storage Efficiency:</strong> Achieved 5× storage efficiency through optimized time-series data isolation, significantly reducing cloud infrastructure costs.
-                </li>
-                <li class="timeline-point">
-                  <strong>Self-Hosted Llama 3.2 Enterprise Agent:</strong> Developed a secure, self-hosted enterprise AI agent powered by Llama 3.2 (3B), eliminating recurring third-party API expenses while maintaining full data sovereignty.
                 </li>
                 <li class="timeline-point">
                   <strong>Hybrid RAG Pipeline:</strong> Engineered a Hybrid RAG system using Qdrant, Dense Embeddings, Sparse BM25 Retrieval, and Reciprocal Rank Fusion (RRF), reducing hallucinations and improving technical-document accuracy.
@@ -1062,6 +1065,7 @@
                   <strong>Dual-Delete Synchronization:</strong> Built a Dual-Delete Synchronization protocol across PostgreSQL and Elasticsearch, ensuring complete data consistency and eliminating orphaned records ("ghost data").
                 </li>
               </ul>
+          </div>
 
               <div class="timeline-tags">
                 <span class="tech-tag">Python</span>
@@ -1082,6 +1086,8 @@
             </div>
           </div>
 
+          <button type="button" class="neu-btn mobile-disclosure" aria-controls="older-roles" aria-expanded="true" hidden>Earlier roles (4)</button>
+          <div id="older-roles" class="mobile-disclosure-panel">
           <!-- Experience 2: Insectika Biotech (Embedded Role) -->
           <div class="timeline-item">
             <div class="timeline-node-pin"></div>
@@ -1210,6 +1216,7 @@
                 <span class="tech-tag">JavaScript</span>
               </div>
             </div>
+          </div>
           </div>
 
         </div>
@@ -1540,6 +1547,8 @@
           <div class="cert-column">
             <h3><i class="fas fa-certificate" style="color:var(--accent-emerald);"></i> Industry Certifications</h3>
 
+            <button type="button" class="neu-btn mobile-disclosure" aria-controls="certification-details" aria-expanded="true" hidden>View certifications (5)</button>
+          <div id="certification-details" class="mobile-disclosure-panel">
             <div class="cert-card neu-glass-card">
               <div class="cert-card-header">
                 <div class="cert-icon"><i class="fas fa-check-circle"></i></div>
@@ -1604,11 +1613,14 @@
                 </div>
               </div>
             </div>
+          </div>
 
           </div>
 
         </div>
 
+        <button type="button" class="neu-btn mobile-disclosure" aria-controls="writing-profile" aria-expanded="true" hidden>Writing and community activity</button>
+          <div id="writing-profile" class="mobile-disclosure-panel">
         <!-- C# Corner Technical Author & Community Showcase -->
         <div class="neu-glass-card glass-sheen" style="margin-top:2.5rem; padding:2rem; border-color:rgba(56,189,248,0.35); background:radial-gradient(circle at top left, rgba(6,182,212,0.08), transparent 70%), var(--glass-bg);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem; border-bottom:1px solid var(--glass-border); padding-bottom:1rem;">
@@ -1749,6 +1761,7 @@
 
           </div>
         </div>
+          </div>
 
       </div>
     </section>

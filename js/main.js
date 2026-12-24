@@ -287,4 +287,45 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  const mobileDisclosures = document.querySelectorAll('.mobile-disclosure');
+  const compactLayout = window.matchMedia('(max-width: 768px)');
+
+  function setDisclosure(button, expanded) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    button.setAttribute('aria-expanded', String(expanded));
+    panel.hidden = !expanded;
+  }
+
+  function revealLinkedDetails() {
+    const id = window.location.hash.slice(1);
+    const target = document.getElementById(id);
+    const panel = target?.closest('.mobile-disclosure-panel[hidden]');
+    if (!panel) return;
+
+    const button = Array.from(mobileDisclosures).find(control =>
+      control.getAttribute('aria-controls') === panel.id
+    );
+    if (!button) return;
+
+    setDisclosure(button, true);
+    target.scrollIntoView();
+  }
+
+  function syncDisclosures() {
+    mobileDisclosures.forEach(button => {
+      button.hidden = !compactLayout.matches;
+      setDisclosure(button, !compactLayout.matches);
+    });
+    revealLinkedDetails();
+  }
+
+  mobileDisclosures.forEach(button => {
+    button.addEventListener('click', () => {
+      setDisclosure(button, button.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+  compactLayout.addEventListener('change', syncDisclosures);
+  window.addEventListener('hashchange', revealLinkedDetails);
+  syncDisclosures();
 });

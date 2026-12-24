@@ -2908,3 +2908,30 @@ body:has(#intro-modal[open]) { overflow: hidden; }
 #wireguard-experience { scroll-margin-top: 6rem; }
 #contact-form .copy-trigger { margin-top: .75rem; }
 #contact-status:empty { display: none; }
+
+.mobile-disclosure[hidden], .mobile-disclosure-panel[hidden] {
+  display: none;
+}
+
+.fleet-measurement {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+.fleet-contact { margin-top: 1rem; }
+
+@media (max-width: 768px) {
+  .hero-photo-column {
+    order: 0;
+    margin-bottom: 0;
+  }
+  .hero-section { padding-top: 5.5rem; }
+  .mobile-disclosure {
+    width: 100%;
+    min-height: 44px;
+    justify-content: space-between;
+    margin-block: .75rem;
+    text-align: left;
+  }
+  .mobile-disclosure::after { content: "+"; }
+  .mobile-disclosure[aria-expanded="true"]::after { content: "−"; }
+}

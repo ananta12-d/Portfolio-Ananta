@@ -10,7 +10,7 @@ const architectureData = {
     icon: 'fas fa-satellite-dish',
     desc: 'High-concurrency data ingestion pipelines accepting telemetry from distributed IoT devices and mobile edge clients. Built with live MQTT and TCP/UDP routing engines, Flutter BLE discovery, and sensor calibration workflows.',
     metrics: [
-      { label: 'Ingestion Throughput', value: '1,000,000+ msg/sec' },
+      { label: 'Reported Ingestion Throughput', value: '1,000,000+ msg/sec' },
       { label: 'Protocols', value: 'MQTT, TCP, UDP, WebSockets' },
       { label: 'Edge Clients', value: 'Flutter BLE, Embedded Sensors' }
     ],
@@ -68,9 +68,9 @@ const architectureData = {
     title: 'Low-Latency SSE Streaming & Zero-Trust Security',
     category: 'Gateway & Defense',
     icon: 'fas fa-shield-alt',
-    desc: 'Sub-50ms AI response delivery achieved via asynchronous Server-Sent Events (SSE) and Redis semantic caching. Protected by a multi-layer API firewall with rate limiting, prompt injection defense, and Docker CPU governance ensuring 99.9% uptime.',
+    desc: 'Asynchronous Server-Sent Events (SSE) and Redis semantic caching support low-latency delivery. The reported sub-50 ms figure has no published timing boundaries or cache conditions. Protected by a multi-layer API firewall with rate limiting, prompt injection defense, and Docker CPU governance ensuring 99.9% uptime.',
     metrics: [
-      { label: 'Response Latency', value: '<50ms' },
+      { label: 'Reported Delivery Latency', value: '<50ms' },
       { label: 'API Uptime', value: '99.9%' },
       { label: 'Security Compliance', value: 'SOC2 / ISO 27001 Aligned' }
     ],
